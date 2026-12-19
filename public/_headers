@@ -3,5 +3,13 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# Revalidate on every visit so a new deploy shows up immediately.
+# The browser still keeps a copy and gets a cheap 304 when nothing changed.
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
 /assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
