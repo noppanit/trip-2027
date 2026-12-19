@@ -34,6 +34,28 @@
     };
   }
 
+  // Schematic route map from stop coordinates (no map tiles or libraries).
+  function routeMap(trip) {
+    const pts = trip.stops.filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lon));
+    if (pts.length < 2) return "";
+    const midLat = pts.reduce((a, s) => a + s.lat, 0) / pts.length;
+    const k = Math.cos((midLat * Math.PI) / 180); // squash longitude so shapes aren't stretched
+    const xs = pts.map((s) => s.lon * k), ys = pts.map((s) => -s.lat);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const H = 320, pad = 40, labelRoom = 160;
+    const span = Math.max(maxX - minX, maxY - minY) || 1;
+    const scale = (H - pad * 2) / span;
+    const W = Math.round((maxX - minX) * scale + pad * 2 + labelRoom);
+    const P = pts.map((s, i) => ({ s, x: pad + (xs[i] - minX) * scale, y: pad + (ys[i] - minY) * scale }));
+    const path = P.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const dots = P.map((p, i) => `
+      <g class="rm-stop" data-stop="${esc(p.s.name)}" tabindex="0" role="button" aria-label="Jump to ${esc(p.s.name)}">
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7"/>
+        <text x="${(p.x + 14).toFixed(1)}" y="${(p.y + 5).toFixed(1)}"><tspan class="rm-n">${i + 1}</tspan> ${esc(p.s.name)} <tspan class="rm-nights">${p.s.nights}n</tspan></text>
+      </g>`).join("");
+    return `<figure class="route-map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Route: ${pts.map((s) => esc(s.name)).join(" to ")}"><path d="${path}"/>${dots}</svg><figcaption>Schematic route · tap a stop to jump to it</figcaption></figure>`;
+  }
+
   /* ---------------- Home ---------------- */
   function renderHome() {
     document.body.dataset.theme = "";
@@ -189,6 +211,7 @@
         </div>
         <section class="overview" aria-label="All days" aria-hidden="true">
           <h2>${esc(trip.name)}, at a glance</h2>
+          ${routeMap(trip)}
           <div class="grid">${days.map(tile).join("")}${planTile}</div>
         </section>
       </main>`;
@@ -255,11 +278,18 @@
       else if (t.dataset.act === "next") go(current + 1);
       else if (t.dataset.act === "grid") toggleGrid();
       else if (t.dataset.go != null) { toggleGrid(false); go(Number(t.dataset.go), false); }
-      else if (t.dataset.stop) go(days.findIndex((d) => d.base === t.dataset.stop));
+      else if (t.dataset.stop) { toggleGrid(false); go(days.findIndex((d) => d.base === t.dataset.stop)); }
     });
 
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const g = e.target.closest && e.target.closest(".rm-stop");
+      if (g && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        toggleGrid(false);
+        go(days.findIndex((d) => d.base === g.dataset.stop));
+        return;
+      }
       if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(current + 1); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(current - 1); }
       else if (e.key === "Home") go(0);
