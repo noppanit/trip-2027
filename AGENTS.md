@@ -27,6 +27,7 @@ wrangler.jsonc        Cloudflare config (static assets only, no Worker script)
 ```js
 TRIPS[id] = {
   id, name, kicker, tagline, nights, theme,       // theme: "italy" | "egypt"
+  prep?: { decisions[], book: [{ what, when }], checklist[], weather }, // final "Plan & book" card
   stops: [{ name, nights, blurb, hotel?, options? }], // hotel: { name, url, about }; options: same shape, a shortlist
   days:  [{ base, title, photo, slots, eat, tip, move? }] // base must equal a stop name (or "Home"); move: { from, to, how }
 }
@@ -65,7 +66,7 @@ python3 -m http.server 8080 -d public                  # or: npx wrangler dev
 npx wrangler deploy --dry-run                          # config + assets validate
 ```
 
-Open `/#/italy/1`, `/#/egypt/7`, swipe/arrow through, open the grid, and confirm no console errors. Edge cases that must keep working: `#/italy/99` clamps to the last day, `#/unknown` falls back to home, editing the hash within a trip jumps without re-rendering.
+Open `/#/italy/1`, `/#/egypt/7`, swipe/arrow through, open the grid, and confirm no console errors. Edge cases that must keep working: `#/italy/99` clamps to the last card (the Plan card, if the trip has `prep`), `#/unknown` falls back to home, editing the hash within a trip jumps without re-rendering.
 
 ## Workflow: PR, merge, deploy (standing approval)
 

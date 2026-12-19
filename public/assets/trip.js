@@ -1,5 +1,6 @@
 // Trip data. Edit this file to change the itinerary — no other code changes needed.
 // Each day: base (stop name), title, slots (morning/afternoon/evening activities), eat, tip, photo (key into PHOTOS, optional).
+// A trip may have prep: { decisions[], book[{ what, when }], checklist[], weather } — shown as a final "Plan & book" card.
 // A day may have move: { from, to, how } for a travel day.
 // Each stop may have hotel: { name, url, about } (chosen) and options: [{ name, url, about }] (shortlist).
 // Kept month-level on purpose: the repo is public.
@@ -12,6 +13,32 @@ window.TRIPS = {
     tagline: "Lagoon light, Renaissance stone, and a castle in the Umbrian hills.",
     nights: 11,
     theme: "italy",
+    prep: {
+      decisions: [
+        "Confirm Castello di Reschio for the estate nights.",
+        "Pick the Florence hotel from the shortlist.",
+        "Full 11 nights, or the shorter version (Venice 2, Florence 2, Reschio 3)?"
+      ],
+      book: [
+        { what: "Flights and hotels", when: "As soon as dates are set; prefer refundable rates" },
+        { what: "Castello di Reschio", when: "Early. First night's deposit; free cancellation 31+ days out" },
+        { what: "Venice → Florence train", when: "60–90 days ahead for the best fares" },
+        { what: "St Mark's Basilica", when: "Timed tickets open 90 days ahead" },
+        { what: "Accademia (David)", when: "About 2 months ahead for September mornings" },
+        { what: "Uffizi", when: "4–6 weeks ahead" },
+        { what: "Doge's Palace", when: "30+ days ahead for the online price" },
+        { what: "Duomo / Brunelleschi pass", when: "2–4 weeks ahead; dome climb is timed" },
+        { what: "Driver for Reschio days", when: "Through the estate, a month or so ahead" }
+      ],
+      checklist: [
+        "Florence museums close on Mondays — plan the Uffizi and Accademia around it.",
+        "Shoulders and knees covered for St Mark's and the Duomo.",
+        "Venice day-tripper access fee: overnight guests are generally exempt; check the 2027 rules.",
+        "Comfortable shoes for Venice bridges and Florence cobbles.",
+        "Download museum and train tickets to your phone before you go."
+      ],
+      weather: "September is warm — mid-to-upper 20s °C (upper 70s–low 80s °F) — with cooler evenings in the Umbrian hills. Harvest season, and still busy in Venice and Florence."
+    },
     stops: [
       {
         name: "Venice", nights: 3,
@@ -157,6 +184,33 @@ window.TRIPS = {
     tagline: "Pyramids at dawn, tombs in the West Bank hills, and four slow days under sail.",
     nights: 12,
     theme: "egypt",
+    prep: {
+      decisions: [
+        "Timing: Al Mourad lists no November 2027 sailing yet — enquire, or move the trip to October.",
+        "Cairo base: Nile Plaza for the city, or Mena House for the pyramids.",
+        "Aswan hotel: Old Cataract or Mövenpick.",
+        "Abu Simbel day trip: yes or no.",
+        "Cairo 3 or 4 nights."
+      ],
+      book: [
+        { what: "Al Mourad dahabiya", when: "Send the enquiry now; sailings are limited" },
+        { what: "Al Moudira and Cairo hotel", when: "Early, on refundable rates" },
+        { what: "Flights home and domestic flights", when: "Once dates are fixed and schedules are out" },
+        { what: "Private guide, drivers, Abu Simbel", when: "2–3 months ahead" },
+        { what: "Grand Egyptian Museum", when: "Timed tickets online, about 6 weeks ahead" },
+        { what: "Egypt e-Visa", when: "At least 7 days ahead, at visa2egypt.gov.eg" }
+      ],
+      checklist: [
+        "Passport valid for 6+ months after the trip.",
+        "Travel insurance.",
+        "Small cash for tips throughout — guides, drivers, boat crew.",
+        "Get in writing whether the cruise covers temple entrance tickets.",
+        "Modest dress for mosques; a scarf helps.",
+        "Hat, sunglasses, sunscreen; early starts beat the heat.",
+        "Great Pyramid interior tickets are limited — be at the gate at opening."
+      ],
+      weather: "November is the sweet spot: around 29 °C (84 °F) by day in Luxor and Aswan, cool nights near 14 °C (57 °F). October runs hotter."
+    },
     stops: [
       {
         name: "Cairo", nights: 4,

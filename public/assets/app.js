@@ -137,6 +137,35 @@
         </button>`;
     };
 
+    // Optional last card: decisions, booking windows, checklist, weather.
+    const prep = trip.prep;
+    const list = (items, cls = "") => (items && items.length ? `<ul class="${cls}">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
+    const planCard = prep
+      ? `
+        <article class="card plan-card" id="plan" aria-roledescription="slide" aria-label="Before you go">
+          <div class="card-media">
+            <div class="art art-${trip.theme}"><span class="glyph">${esc(trip.name)}</span>${skyline[trip.theme] || ""}</div>
+            <div class="label"><span class="num plan-num">Plan</span><span class="base kicker">Before you go</span></div>
+          </div>
+          <div class="card-body">
+            <span class="kicker">${esc(trip.name)} · before you go</span>
+            <h2>Plan &amp; book</h2>
+            ${prep.decisions?.length ? `<section class="plan-sec"><h3>Still to decide</h3>${list(prep.decisions, "todo")}</section>` : ""}
+            ${prep.book?.length ? `<section class="plan-sec"><h3>When to book</h3><dl class="book">${prep.book.map((b) => `<div><dt>${esc(b.what)}</dt><dd>${esc(b.when)}</dd></div>`).join("")}</dl></section>` : ""}
+            ${prep.checklist?.length ? `<section class="plan-sec"><h3>Checklist</h3>${list(prep.checklist, "todo")}</section>` : ""}
+            ${prep.weather ? `<div class="note"><span class="kicker">Weather</span><p>${esc(prep.weather)}</p></div>` : ""}
+          </div>
+        </article>`
+      : "";
+    const planTile = prep
+      ? `
+        <button class="tile" data-go="${days.length}">
+          <div class="thumb"><div class="art art-${trip.theme}"><span class="glyph">Plan</span></div><span class="n">✓</span></div>
+          <div class="meta"><span class="kicker">Before you go</span><b>Plan &amp; book</b></div>
+        </button>`
+      : "";
+    const total = days.length + (prep ? 1 : 0);
+
     app.innerHTML = `
       <main class="trip">
         <header class="bar">
@@ -152,7 +181,7 @@
         </nav>
         <div class="progress"><i></i></div>
         <div class="deck" tabindex="0" aria-roledescription="carousel" aria-label="${esc(trip.name)} itinerary">
-          ${days.map(card).join("")}
+          ${days.map(card).join("")}${planCard}
         </div>
         <div class="nav-arrows">
           <button class="icon-btn" data-act="prev" aria-label="Previous day">${icon.left}</button>
@@ -160,7 +189,7 @@
         </div>
         <section class="overview" aria-label="All days" aria-hidden="true">
           <h2>${esc(trip.name)}, at a glance</h2>
-          <div class="grid">${days.map(tile).join("")}</div>
+          <div class="grid">${days.map(tile).join("")}${planTile}</div>
         </section>
       </main>`;
 
@@ -180,7 +209,7 @@
     deck.addEventListener("scrollend", unlock);
 
     const go = (i, smooth = true) => {
-      const idx = Math.max(0, Math.min(days.length - 1, i));
+      const idx = Math.max(0, Math.min(total - 1, i));
       lock = idx;
       clearTimeout(lockTimer);
       lockTimer = setTimeout(unlock, 1200); // fallback where scrollend isn't supported
@@ -193,11 +222,12 @@
       if (idx === current) return;
       current = idx;
       cards[idx].classList.add("seen");
-      counter.textContent = `Day ${pad(idx + 1)} / ${pad(days.length)}`;
-      bar.style.width = `${((idx + 1) / days.length) * 100}%`;
+      const isPlan = idx >= days.length;
+      counter.textContent = isPlan ? "Before you go" : `Day ${pad(idx + 1)} / ${pad(days.length)}`;
+      bar.style.width = `${((idx + 1) / total) * 100}%`;
       prev.disabled = idx === 0;
-      next.disabled = idx === days.length - 1;
-      stops.forEach((s) => s.classList.toggle("on", s.dataset.stop === days[idx].base));
+      next.disabled = idx === total - 1;
+      stops.forEach((s) => s.classList.toggle("on", !isPlan && s.dataset.stop === days[idx].base));
       const on = stops.find((s) => s.classList.contains("on"));
       if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
       // Keep the URL shareable without adding a history entry per swipe.
@@ -233,7 +263,7 @@
       if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(current + 1); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(current - 1); }
       else if (e.key === "Home") go(0);
-      else if (e.key === "End") go(days.length - 1);
+      else if (e.key === "End") go(total - 1);
       else if (e.key === "g") toggleGrid();
       else if (e.key === "Escape") {
         if (overview.classList.contains("open")) toggleGrid(false);
