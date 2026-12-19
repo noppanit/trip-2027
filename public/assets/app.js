@@ -29,7 +29,7 @@
     if (!p || !p.src) return { html: art, credit: "" };
     // If the image fails to load, the painted art underneath still shows.
     return {
-      html: `${art}<img class="photo" src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`,
+      html: `${art}<img class="photo" src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var c=this.parentNode.querySelector('.credit');if(c)c.remove();this.remove()">`,
       credit: p.credit ? `<a class="credit" href="${esc(p.page || p.src)}" target="_blank" rel="noopener">${esc(p.credit)}</a>` : ""
     };
   }
