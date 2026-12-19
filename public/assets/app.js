@@ -129,6 +129,13 @@
       const move = d.move && (d.move.from || d.move.to)
         ? `<div class="move"><span class="kicker">Travel day</span><p class="route-line"><b>${esc(d.move.from || "")}</b><span aria-hidden="true">→</span><span class="sr">to</span><b>${esc(d.move.to || "")}</b></p>${d.move.how ? `<p>${esc(d.move.how)}</p>` : ""}</div>`
         : "";
+      // Luxury "hidden experiences": collapsed <details>, revealed on tap. Works without JS and with the keyboard.
+      const hidden = (d.hidden || []).filter((h) => h && h.title).map((h) => `
+        <details class="hidden-exp">
+          <summary><span class="kicker">✦ Hidden experience</span><b>${esc(h.title)}</b><span class="reveal" aria-hidden="true">Reveal</span></summary>
+          ${h.note ? `<p>${esc(h.note)}</p>` : ""}
+          ${h.book ? `<p class="book-note"><span>Book</span>${esc(h.book)}</p>` : ""}
+        </details>`).join("");
       const stay = firstOfStop.has(i) && stop
         ? `<div class="stay"><span class="kicker">Where to stay · ${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span>${hotel}<p>${esc(stop.blurb)}</p>${optionList}</div>`
         : "";
@@ -146,6 +153,7 @@
             ${stay}
             ${slots ? `<ol class="slots">${slots}</ol>` : ""}
             ${notes ? `<div class="notes">${notes}</div>` : ""}
+            ${hidden}
           </div>
         </article>`;
     };
@@ -155,7 +163,7 @@
       return `
         <button class="tile" data-go="${i}">
           <div class="thumb">${m.html}<span class="n">${pad(i + 1)}</span></div>
-          <div class="meta"><span class="kicker">${esc(d.base)}</span><b>${esc(d.title)}</b></div>
+          <div class="meta"><span class="kicker">${esc(d.base)}${d.hidden && d.hidden.length ? ` · <span class="tile-hidden" title="Hidden experience">✦</span>` : ""}</span><b>${esc(d.title)}</b></div>
         </button>`;
     };
 

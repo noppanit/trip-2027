@@ -1,6 +1,7 @@
 // Trip data. Edit this file to change the itinerary — no other code changes needed.
 // Each day: base (stop name), title, slots (morning/afternoon/evening activities), eat, tip, photo (key into PHOTOS, optional).
 // A trip may have prep: { decisions[], book[{ what, when }], checklist[], weather } — shown as a final "Plan & book" card.
+// A day may have hidden: [{ title, note, book }] — luxury "hidden experiences", collapsed until tapped.
 // A day may have move: { from, to, how } for a travel day.
 // Each stop may have lat/lon (drawn on the route map in the grid view).
 // Each stop may have hotel: { name, url, about } (chosen) and options: [{ name, url, about }] (shortlist).
@@ -29,7 +30,9 @@ window.TRIPS = {
         { what: "Uffizi", when: "4–6 weeks ahead" },
         { what: "Doge's Palace", when: "30+ days ahead for the online price" },
         { what: "Duomo / Brunelleschi pass", when: "2–4 weeks ahead; dome climb is timed" },
-        { what: "Driver for Reschio days", when: "Through the estate, a month or so ahead" }
+        { what: "Driver for Reschio days", when: "Through the estate, a month or so ahead" },
+        { what: "Hidden experiences: after-hours Uffizi and Accademia", when: "Specialist operators, 2–3 months ahead" },
+        { what: "Enoteca Pinchiorri", when: "As soon as dates are set" }
       ],
       checklist: [
         "Florence museums close on Mondays — plan the Uffizi and Accademia around it.",
@@ -67,7 +70,7 @@ window.TRIPS = {
     ],
     days: [
       {
-        base: "Venice", title: "Arrive by water", move: { from: "Venice Marco Polo airport", to: "Dorsoduro", how: "Alilaguna water bus (about 75 min) or a private water taxi (about 30 min) to the hotel's side of the Zattere." }, photo: "venice-grand-canal",
+        base: "Venice", title: "Arrive by water", hidden: [{ title: "Your own water taxi, then the lagoon at sunset", note: "Skip the shared boat: a private wooden launch from the airport straight to the hotel's water door. Keep it for an hour at golden hour with a bottle of Prosecco aboard.", book: "Through the hotel once flights are set" }], move: { from: "Venice Marco Polo airport", to: "Dorsoduro", how: "Alilaguna water bus (about 75 min) or a private water taxi (about 30 min) to the hotel's side of the Zattere." }, photo: "venice-grand-canal",
         slots: [
           { when: "Afternoon", what: "Land at Marco Polo", note: "Water bus or private boat straight to the hotel. The first view of the lagoon is the point." },
           { when: "Evening", what: "Bacaro crawl", note: "Cicchetti and a spritz standing at the counter, Venetian style." }
@@ -106,7 +109,7 @@ window.TRIPS = {
         tip: "Book trains 60–90 days out for the cheap fares."
       },
       {
-        base: "Florence", title: "The Uffizi", photo: "uffizi",
+        base: "Florence", title: "The Uffizi", hidden: [{ title: "The Uffizi after closing", note: "A private after-hours visit with your own art historian: Botticelli's Venus and the Leonardos with no one else in the room.", book: "Specialist operators only; 2–3 months ahead" }], photo: "uffizi",
         slots: [
           { when: "Morning", what: "Uffizi Gallery", note: "First slot, 3–4 hours. Botticelli's Venus, Caravaggio, Leonardo." },
           { when: "Afternoon", what: "Ponte Vecchio", note: "Then lose the crowds on the Oltrarno side." }
@@ -115,7 +118,7 @@ window.TRIPS = {
         tip: "Closed Mondays."
       },
       {
-        base: "Florence", title: "David and the dome", photo: "florence-dome",
+        base: "Florence", title: "David and the dome", hidden: [{ title: "David, alone", note: "An after-hours private visit to the Accademia: David and Michelangelo's unfinished Prisoners in an empty gallery.", book: "Specialist operators; 2–3 months ahead" }, { title: "Three Michelin stars", note: "Swap the bistecca for dinner at Enoteca Pinchiorri, three stars since 2004 and one of Europe's great wine cellars. Or Santa Elisabetta (two stars) inside the Brunelleschi Hotel.", book: "As soon as dates are set; dinner Tue–Sat, closed in August" }], photo: "florence-dome",
         slots: [
           { when: "Morning", what: "Accademia", note: "An hour with Michelangelo's David. Early slot beats the tour groups." },
           { when: "Afternoon", what: "Climb Brunelleschi's dome", note: "463 steps, timed entry, inside the double shell." }
@@ -133,7 +136,7 @@ window.TRIPS = {
         tip: "September is harvest — vineyards are at their best."
       },
       {
-        base: "Reschio", title: "To the castle", move: { from: "Florence", to: "Castello di Reschio", how: "Private driver, about 1h45. Or train to Terontola-Cortona, then a 30-minute taxi." }, photo: "umbria-hills",
+        base: "Reschio", title: "To the castle", hidden: [{ title: "Arrive by helicopter", note: "Turn the transfer into the show: a short private helicopter hop over Chianti, or a vintage car and driver the long way round.", book: "Ask the Reschio concierge" }], move: { from: "Florence", to: "Castello di Reschio", how: "Private driver, about 1h45. Or train to Terontola-Cortona, then a 30-minute taxi." }, photo: "umbria-hills",
         slots: [
           { when: "Morning", what: "Transfer to Reschio", note: "About 1h45 by car, or train to Terontola-Cortona plus taxi." },
           { when: "Afternoon", what: "Settle in", note: "Pool, spa, walk the estate roads." }
@@ -142,7 +145,7 @@ window.TRIPS = {
         tip: "A private driver makes this effortless."
       },
       {
-        base: "Reschio", title: "Estate life", photo: "cortona",
+        base: "Reschio", title: "Estate life", hidden: [{ title: "Truffle hunt and a table in the vines", note: "Out with a truffle hunter and his dog in the morning; in the evening, a private dinner set among the vines or olive trees, harvest-season food and the estate's own wine.", book: "Through the estate, a month or more ahead" }], photo: "cortona",
         slots: [
           { when: "Morning", what: "Ride or walk", note: "The estate is known for its horses." },
           { when: "Afternoon", what: "Cortona or Lake Trasimeno", note: "Hill-town views, or lunch by the water." }
@@ -199,6 +202,7 @@ window.TRIPS = {
         { what: "Flights home and domestic flights", when: "Once dates are fixed and schedules are out" },
         { what: "Private guide, drivers, Abu Simbel", when: "2–3 months ahead" },
         { what: "Grand Egyptian Museum", when: "Timed tickets online, about 6 weeks ahead" },
+        { what: "Hidden experiences: Sphinx enclosure, private Abu Simbel flight, private guide", when: "Specialist operator, 2–3+ months ahead (permits)" },
         { what: "Egypt e-Visa", when: "At least 7 days ahead, at visa2egypt.gov.eg" }
       ],
       checklist: [
@@ -258,7 +262,7 @@ window.TRIPS = {
         tip: "Timed tickets online only, on sale about 6 weeks ahead."
       },
       {
-        base: "Cairo", title: "The pyramids", photo: "giza",
+        base: "Cairo", title: "The pyramids", hidden: [{ title: "Between the Sphinx's paws", note: "Before the plateau opens, a private visit with special permits: stand inside the Sphinx enclosure, normally closed to visitors, and see chambers in the Great Pyramid that the public route skips.", book: "Specialist Egypt operator with ministry permits; 2–3+ months ahead" }, { title: "Dinner facing the pyramids", note: "Dinner on the terrace at Mena House as the pyramids light up, even if you're staying on the Nile.", book: "A week or two ahead" }], photo: "giza",
         slots: [
           { when: "Early", what: "Giza Plateau", note: "Arrive at opening. The Great Pyramid, Khafre, Menkaure and the panorama point." },
           { when: "Late morning", what: "The Sphinx", note: "Optional: inside the Great Pyramid's Grand Gallery." }
@@ -285,7 +289,7 @@ window.TRIPS = {
         tip: ""
       },
       {
-        base: "Luxor", title: "Valley of the Kings", photo: "valley-of-kings",
+        base: "Luxor", title: "Valley of the Kings", hidden: [{ title: "The great tombs, privately", note: "A private Egyptologist for the day, plus the premium tickets for Seti I's tomb and Nefertari's tomb, the two most beautiful painted tombs in Egypt.", book: "Guide 2–3 months ahead; tomb tickets with the guide" }], photo: "valley-of-kings",
         slots: [
           { when: "Early", what: "Valley of the Kings", note: "Three tombs on the ticket; add Seti I — the most beautiful." },
           { when: "Late morning", what: "Temple of Hatshepsut", note: "Terraces cut into the cliffs at Deir el-Bahari." }
@@ -294,7 +298,7 @@ window.TRIPS = {
         tip: "Go at opening; it's hot by 11."
       },
       {
-        base: "The Nile", title: "Karnak, then cast off", move: { from: "Al Moudira", to: "Al Mourad, Luxor", how: "Car and a short Nile crossing to the East Bank temples, then on to the boat. Confirm the pick-up with Al Mourad." }, photo: "karnak",
+        base: "The Nile", title: "Karnak, then cast off", hidden: [{ title: "The whole boat to yourselves", note: "Charter Al Mourad outright so it's only the two of you, your crew and your guide. It may also be the way to sail in November when no scheduled departure is listed.", book: "Ask in the Al Mourad enquiry" }], move: { from: "Al Moudira", to: "Al Mourad, Luxor", how: "Car and a short Nile crossing to the East Bank temples, then on to the boat. Confirm the pick-up with Al Mourad." }, photo: "karnak",
         slots: [
           { when: "Morning", what: "Karnak", note: "The Hypostyle Hall: 134 columns, some 21 m tall." },
           { when: "Afternoon", what: "Luxor Temple", note: "Then board Al Mourad." },
@@ -330,7 +334,7 @@ window.TRIPS = {
         tip: ""
       },
       {
-        base: "Aswan", title: "Abu Simbel", photo: "abu-simbel",
+        base: "Aswan", title: "Abu Simbel", hidden: [{ title: "Fly to Abu Simbel for sunrise", note: "A private flight instead of 3.5 hours each way by road: Ramesses II's colossi in early light, back for lunch.", book: "Specialist operator, 2–3 months ahead" }], photo: "abu-simbel",
         slots: [
           { when: "All day", what: "Abu Simbel", note: "Ramesses II's four colossi. About 3.5 hours each way by road." },
           { when: "Or", what: "Slow Aswan", note: "A felucca at sunset and a Nubian village." }
@@ -339,7 +343,7 @@ window.TRIPS = {
         tip: "Leave before dawn to beat the heat and the convoys."
       },
       {
-        base: "Aswan", title: "Tea at the Cataract", photo: "aswan-felucca",
+        base: "Aswan", title: "Tea at the Cataract", hidden: [{ title: "Dinner on a private felucca", note: "Sail at dusk with Nubian musicians and dinner aboard, then a nightcap on the Old Cataract terrace.", book: "Through the hotel concierge" }], photo: "aswan-felucca",
         slots: [
           { when: "Afternoon", what: "Old Cataract terrace", note: "Tea where Agatha Christie wrote, looking over the river." },
           { when: "Evening", what: "Souk, then farewell dinner", note: "" }
