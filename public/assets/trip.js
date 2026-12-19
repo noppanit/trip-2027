@@ -1,5 +1,6 @@
 // Trip data. Edit this file to change the itinerary — no other code changes needed.
 // Each day: base (stop name), title, slots (morning/afternoon/evening activities), eat, tip, photo (key into PHOTOS, optional).
+// A day may have move: { from, to, how } for a travel day.
 // Each stop may have hotel: { name, url, about } (chosen) and options: [{ name, url, about }] (shortlist).
 // Kept month-level on purpose: the repo is public.
 
@@ -38,7 +39,7 @@ window.TRIPS = {
     ],
     days: [
       {
-        base: "Venice", title: "Arrive by water", photo: "venice-grand-canal",
+        base: "Venice", title: "Arrive by water", move: { from: "Venice Marco Polo airport", to: "Dorsoduro", how: "Alilaguna water bus (about 75 min) or a private water taxi (about 30 min) to the hotel's side of the Zattere." }, photo: "venice-grand-canal",
         slots: [
           { when: "Afternoon", what: "Land at Marco Polo", note: "Water bus or private boat straight to the hotel. The first view of the lagoon is the point." },
           { when: "Evening", what: "Bacaro crawl", note: "Cicchetti and a spritz standing at the counter, Venetian style." }
@@ -67,7 +68,7 @@ window.TRIPS = {
         tip: "A day vaporetto pass pays for itself."
       },
       {
-        base: "Florence", title: "Over the Apennines", photo: "florence-duomo",
+        base: "Florence", title: "Over the Apennines", move: { from: "Venezia Santa Lucia", to: "Firenze Santa Maria Novella", how: "Frecciarossa or Italo, about 2h15 direct. Tickets open roughly 4 months out; cheapest 60–90 days ahead." }, photo: "florence-duomo",
         slots: [
           { when: "Morning", what: "Fast train to Florence", note: "Frecciarossa or Italo, about two hours, city centre to city centre." },
           { when: "Afternoon", what: "Oltrarno wander", note: "Cross to the left bank: Santo Spirito, workshops, quiet piazzas." },
@@ -104,7 +105,7 @@ window.TRIPS = {
         tip: "September is harvest — vineyards are at their best."
       },
       {
-        base: "Reschio", title: "To the castle", photo: "umbria-hills",
+        base: "Reschio", title: "To the castle", move: { from: "Florence", to: "Castello di Reschio", how: "Private driver, about 1h45. Or train to Terontola-Cortona, then a 30-minute taxi." }, photo: "umbria-hills",
         slots: [
           { when: "Morning", what: "Transfer to Reschio", note: "About 1h45 by car, or train to Terontola-Cortona plus taxi." },
           { when: "Afternoon", what: "Settle in", note: "Pool, spa, walk the estate roads." }
@@ -140,7 +141,7 @@ window.TRIPS = {
         tip: ""
       },
       {
-        base: "Home", title: "Arrivederci", photo: null,
+        base: "Home", title: "Arrivederci", move: { from: "Reschio", to: "Florence (FLR) or Rome (FCO) airport", how: "Private driver: about 1h45 to Florence, 2h10 to Rome. Book with the estate." }, photo: null,
         slots: [
           { when: "Morning", what: "Drive to the airport", note: "Florence about 1h45, or Rome Fiumicino about 2h10." }
         ],
@@ -186,7 +187,7 @@ window.TRIPS = {
     ],
     days: [
       {
-        base: "Cairo", title: "Arrive in Cairo", photo: "cairo-nile",
+        base: "Cairo", title: "Arrive in Cairo", move: { from: "Cairo International Airport", to: "Hotel", how: "Pre-booked private transfer. Allow 45–90 min depending on traffic and which side of the city." }, photo: "cairo-nile",
         slots: [
           { when: "Evening", what: "Private transfer", note: "Straight to the hotel — Garden City on the Nile, or Giza by the pyramids." }
         ],
@@ -220,7 +221,7 @@ window.TRIPS = {
         tip: "A private guide and car keeps this easy."
       },
       {
-        base: "Luxor", title: "Fly south", photo: "luxor-west-bank",
+        base: "Luxor", title: "Fly south", move: { from: "Cairo", to: "Luxor West Bank", how: "EgyptAir, about 1h. Then about 20 min by car from Luxor airport to Al Moudira." }, photo: "luxor-west-bank",
         slots: [
           { when: "Morning", what: "Fly Cairo → Luxor", note: "About an hour." },
           { when: "Afternoon", what: "Al Moudira", note: "Gardens and pool on the West Bank, a world away from Cairo." }
@@ -238,7 +239,7 @@ window.TRIPS = {
         tip: "Go at opening; it's hot by 11."
       },
       {
-        base: "The Nile", title: "Karnak, then cast off", photo: "karnak",
+        base: "The Nile", title: "Karnak, then cast off", move: { from: "Al Moudira", to: "Al Mourad, Luxor", how: "Car and a short Nile crossing to the East Bank temples, then on to the boat. Confirm the pick-up with Al Mourad." }, photo: "karnak",
         slots: [
           { when: "Morning", what: "Karnak", note: "The Hypostyle Hall: 134 columns, some 21 m tall." },
           { when: "Afternoon", what: "Luxor Temple", note: "Then board Al Mourad." },
@@ -264,7 +265,7 @@ window.TRIPS = {
         tip: ""
       },
       {
-        base: "Aswan", title: "Philae", photo: "philae",
+        base: "Aswan", title: "Philae", move: { from: "Al Mourad, Aswan", to: "Hotel", how: "Disembark in the morning; a short car or boat ride to the hotel (Mövenpick is on Elephantine Island)." }, photo: "philae",
         slots: [
           { when: "Morning", what: "Arrive in Aswan", note: "Disembark." },
           { when: "Afternoon", what: "Philae Temple", note: "The island temple to Isis, reached by small boat." },
@@ -291,7 +292,7 @@ window.TRIPS = {
         eat: "", tip: ""
       },
       {
-        base: "Home", title: "Ma'a as-salama", photo: null,
+        base: "Home", title: "Ma'a as-salama", move: { from: "Aswan", to: "Cairo, then home", how: "EgyptAir, about 1h20. Leave a long buffer, or an overnight in Cairo, before the flight home." }, photo: null,
         slots: [
           { when: "Morning", what: "Fly Aswan → Cairo, then home", note: "Leave a buffer for the connection." }
         ],
