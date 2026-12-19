@@ -104,6 +104,9 @@
             .map((o) => `<li><b>${hotelName(o)}</b>${o.about ? ` <span>${esc(o.about)}</span>` : ""}</li>`)
             .join("")}</ul></div>`
         : "";
+      const move = d.move && (d.move.from || d.move.to)
+        ? `<div class="move"><span class="kicker">Travel day</span><p class="route-line"><b>${esc(d.move.from || "")}</b><span aria-hidden="true">→</span><span class="sr">to</span><b>${esc(d.move.to || "")}</b></p>${d.move.how ? `<p>${esc(d.move.how)}</p>` : ""}</div>`
+        : "";
       const stay = firstOfStop.has(i) && stop
         ? `<div class="stay"><span class="kicker">Where to stay · ${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span>${hotel}<p>${esc(stop.blurb)}</p>${optionList}</div>`
         : "";
@@ -117,6 +120,7 @@
           <div class="card-body">
             <span class="kicker">Day ${i + 1} · ${esc(d.base)}</span>
             <h2>${esc(d.title)}</h2>
+            ${move}
             ${stay}
             ${slots ? `<ol class="slots">${slots}</ol>` : ""}
             ${notes ? `<div class="notes">${notes}</div>` : ""}
