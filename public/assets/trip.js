@@ -1,5 +1,6 @@
 // Trip data. Edit this file to change the itinerary — no other code changes needed.
 // Each day: base (stop name), title, slots (morning/afternoon/evening activities), eat, tip, photo (key into PHOTOS, optional).
+// Each stop may have hotel: { name, url, about }.
 // Kept month-level on purpose: the repo is public.
 
 window.TRIPS = {
@@ -11,7 +12,15 @@ window.TRIPS = {
     nights: 11,
     theme: "italy",
     stops: [
-      { name: "Venice", nights: 3, blurb: "Stay in Dorsoduro or Cannaregio, away from the San Marco crush." },
+      {
+        name: "Venice", nights: 3,
+        blurb: "Dorsoduro, on the Zattere waterfront — quiet, local, away from the San Marco crush.",
+        hotel: {
+          name: "Il Palazzo Experimental",
+          url: "https://www.experimentalgroup.com/venice/il-palazzo-experimental",
+          about: "A boutique hotel in a Venetian Gothic palazzo overlooking the Giudecca Canal."
+        }
+      },
       { name: "Florence", nights: 4, blurb: "Oltrarno for artisans and evenings; centre for museum mornings." },
       { name: "Reschio", nights: 4, blurb: "Castello di Reschio, a 3,700-acre estate on the Tuscany–Umbria border." }
     ],
@@ -159,7 +168,7 @@ window.TRIPS = {
         tip: "Timed tickets online only, on sale about 6 weeks ahead."
       },
       {
-        base: "Giza", title: "The pyramids", photo: "giza",
+        base: "Cairo", title: "The pyramids", photo: "giza",
         slots: [
           { when: "Early", what: "Giza Plateau", note: "Arrive at opening. The Great Pyramid, Khafre, Menkaure and the panorama point." },
           { when: "Late morning", what: "The Sphinx", note: "Optional: inside the Great Pyramid's Grand Gallery." }
