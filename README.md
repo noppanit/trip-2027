@@ -24,29 +24,26 @@ npm run dev        # http://localhost:8787
 
 ## Deploy to Cloudflare
 
-### Option A: automatic deploys from GitHub (recommended)
+Every merge to `main` deploys automatically through GitHub Actions (`.github/workflows/deploy.yml`). Every PR gets a preview URL posted as a comment.
 
-One-time setup in the Cloudflare dashboard:
+### One-time setup
 
-1. **Workers & Pages → Create → Import a repository**, then pick `noppanit/trip-2027`.
-2. Build settings:
-   - Build command: *(leave empty)*
-   - Deploy command: `npx wrangler deploy`
-   - Non-production branch deploy command: `npx wrangler versions upload`
-3. Save and deploy.
+1. **API token.** Cloudflare dashboard → **My Profile → API Tokens → Create Token** → use the **Edit Cloudflare Workers** template → Continue → Create. Copy the token.
+2. **Account ID.** Dashboard → **Workers & Pages** → it's in the right-hand sidebar (or run `npx wrangler whoami`).
+3. **Add both as GitHub secrets.** Repo → **Settings → Secrets and variables → Actions → New repository secret**:
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+4. Re-run the latest **Deploy to Cloudflare** workflow from the **Actions** tab, or merge any PR.
 
-After that:
-
-- Every **PR** gets its own preview URL, posted as a comment on the PR.
-- Every **merge to `main`** deploys to production.
+Use either this GitHub Action or Cloudflare's own "Import a repository" Git integration, not both, or every merge deploys twice.
 
 Custom domain: in the Worker → **Settings → Domains & Routes → Add → Custom domain**, enter `trip.noppanit.com`. The DNS record is created for you since `noppanit.com` is already on Cloudflare.
 
-### Option B: deploy from your laptop
+### Deploy by hand from your laptop
 
 ```sh
-npx wrangler login     # once, opens the browser
-npx wrangler deploy    # deploys public/ to https://trip-2027.<your-subdomain>.workers.dev
+npx wrangler login     # once
+npx wrangler deploy
 ```
 
 ## Privacy
