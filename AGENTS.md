@@ -67,9 +67,24 @@ npx wrangler deploy --dry-run                          # config + assets validat
 
 Open `/#/italy/1`, `/#/egypt/7`, swipe/arrow through, open the grid, and confirm no console errors. Edge cases that must keep working: `#/italy/99` clamps to the last day, `#/unknown` falls back to home, editing the hash within a trip jumps without re-rendering.
 
-## Workflow
+## Workflow: PR, merge, deploy (standing approval)
 
-- **Small PRs, one change each**, branched from `main`. Don't push to `main` directly.
-- PR description: what changed, how it was tested.
-- Merging to `main` deploys to production (GitHub Actions, needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets). Manual fallback: `npx wrangler deploy`.
-- Never commit secrets, `.dev.vars`, or `node_modules/`.
+The owner has given standing approval for agents to ship changes end to end. For every change:
+
+1. **Branch** from the latest `main`, one change per branch (e.g. `add-florence-hotel`). Never push to `main` directly.
+2. **Check** your work (section above). Don't open a PR with failing checks.
+3. **Open a PR** with a short description: what changed and how it was tested.
+4. **Merge it yourself** once checks pass and the PR's GitHub Actions run is green. Use a regular merge, then delete the branch.
+5. **Deploy happens automatically**: merging to `main` triggers `.github/workflows/deploy.yml`, which runs `wrangler deploy`. Confirm the run succeeded in the Actions tab. If the workflow is missing or its secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) aren't set, tell the owner to run `npx wrangler deploy`. Don't try to set secrets yourself.
+6. **Report** back: PR link, merge commit, and whether the deploy run passed.
+
+The approval does **not** cover, so ask first:
+- anything that breaks the Privacy or Photos rules above;
+- deleting content the owner wrote (days, stops, hotels), as opposed to editing it;
+- changing the deploy workflow, `wrangler.jsonc`, secrets, repo settings or visibility;
+- adding dependencies, a build step, or external scripts;
+- force-pushing or rewriting history on `main`.
+
+If a merge conflicts or a deploy fails, stop and report rather than retrying blindly.
+
+Never commit secrets, `.dev.vars`, or `node_modules/`.
