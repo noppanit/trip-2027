@@ -179,8 +179,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-arrows .icon-btn:hover { background: var(--ink); }
 
 /* Stays panel on the first card of each stop */
-.stay { margin-top: 28px; padding: 18px; border-left: 3px solid var(--accent); background: rgba(255,255,255,.35); }
+.stay { margin: 0 0 28px; padding: 18px; border-left: 3px solid var(--accent); background: rgba(255,255,255,.35); }
 .stay .kicker { color: var(--accent); font-size: 11px; }
+.stay h3 { margin: 8px 0 0; font: 500 22px/1.2 var(--serif); }
+.stay h3 a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .stay p { margin: 6px 0 0; }
 
 /* ---------- Overview grid ---------- */

@@ -88,8 +88,12 @@
         d.eat ? `<div class="note"><span class="kicker">Eat</span><p>${esc(d.eat)}</p></div>` : "",
         d.tip ? `<div class="note"><span class="kicker">Good to know</span><p>${esc(d.tip)}</p></div>` : ""
       ].join("");
+      const hotelUrl = stop?.hotel && /^https?:\/\//i.test(stop.hotel.url || "") ? stop.hotel.url : "";
+      const hotel = stop?.hotel?.name
+        ? `<h3>${hotelUrl ? `<a href="${esc(hotelUrl)}" target="_blank" rel="noopener">${esc(stop.hotel.name)} <span aria-hidden="true">↗</span></a>` : esc(stop.hotel.name)}</h3>${stop.hotel.about ? `<p>${esc(stop.hotel.about)}</p>` : ""}`
+        : "";
       const stay = firstOfStop.has(i) && stop
-        ? `<div class="stay"><span class="kicker">${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span><p>${esc(stop.blurb)}</p></div>`
+        ? `<div class="stay"><span class="kicker">Where to stay · ${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span>${hotel}<p>${esc(stop.blurb)}</p></div>`
         : "";
       return `
         <article class="card" id="day-${i + 1}" aria-roledescription="slide" aria-label="Day ${i + 1} of ${days.length}: ${esc(d.title)}">
@@ -101,9 +105,9 @@
           <div class="card-body">
             <span class="kicker">Day ${i + 1} · ${esc(d.base)}</span>
             <h2>${esc(d.title)}</h2>
+            ${stay}
             ${slots ? `<ol class="slots">${slots}</ol>` : ""}
             ${notes ? `<div class="notes">${notes}</div>` : ""}
-            ${stay}
           </div>
         </article>`;
     };
