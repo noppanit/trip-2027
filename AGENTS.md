@@ -69,16 +69,16 @@ Open `/#/italy/1`, `/#/egypt/7`, swipe/arrow through, open the grid, and confirm
 
 ## Workflow: PR, merge, deploy (standing approval)
 
-The owner has given standing approval for agents to ship changes end to end. For every change:
+The owner has given standing approval for agents to ship changes end to end. **Always merge your own PRs. Don't ask the owner before merging, and don't leave PRs open waiting for review.** For every change:
 
 1. **Branch** from the latest `main`, one change per branch (e.g. `add-florence-hotel`). Never push to `main` directly.
 2. **Check** your work (section above). Don't open a PR with failing checks.
 3. **Open a PR** with a short description: what changed and how it was tested.
-4. **Merge it yourself** once checks pass and the PR's GitHub Actions run is green. Use a regular merge, then delete the branch.
+4. **Merge it yourself, right away**, once your checks pass. If the PR's GitHub Actions run fails only because the Cloudflare secrets aren't set, merge anyway and mention it in your report; if it fails for any other reason, fix it first. Use a regular merge, then delete the branch. If a PR builds on another open PR, merge them in order.
 5. **Deploy happens automatically**: merging to `main` triggers `.github/workflows/deploy.yml`, which runs `wrangler deploy`. Confirm the run succeeded in the Actions tab. If the workflow is missing or its secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) aren't set, tell the owner to run `npx wrangler deploy`. Don't try to set secrets yourself.
 6. **Report** back: PR link, merge commit, and whether the deploy run passed.
 
-The approval does **not** cover, so ask first:
+Merging never needs approval. What still needs the owner's OK is the *content* of a change; ask before making one that does any of these:
 - anything that breaks the Privacy or Photos rules above;
 - deleting content the owner wrote (days, stops, hotels), as opposed to editing it;
 - changing the deploy workflow, `wrangler.jsonc`, secrets, repo settings or visibility;
