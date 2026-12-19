@@ -52,3 +52,7 @@ npx wrangler deploy    # deploys public/ to https://trip-2027.<your-subdomain>.w
 ## Privacy
 
 The repo is public, so the site leaves out the budget, points plan and exact dates. `robots.txt` and an `X-Robots-Tag` header ask search engines not to index the live site. To make the live site private, put it behind **Cloudflare Access** (free up to 50 users): Zero Trust → Access → Applications → add `trip.noppanit.com` and allow only your email addresses.
+
+## Photos
+
+Day photos are freely licensed images from Wikimedia Commons, hotlinked with the author and license shown on each photo (tap the credit to see the source). They're listed in `public/assets/photos.js`. To use your own, drop a file in `public/assets/img/` and point `src` at `/assets/img/your-photo.jpg`. If a photo fails to load, the day falls back to painted art.
