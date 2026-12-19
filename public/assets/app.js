@@ -88,12 +88,24 @@
         d.eat ? `<div class="note"><span class="kicker">Eat</span><p>${esc(d.eat)}</p></div>` : "",
         d.tip ? `<div class="note"><span class="kicker">Good to know</span><p>${esc(d.tip)}</p></div>` : ""
       ].join("");
-      const hotelUrl = stop?.hotel && /^https?:\/\//i.test(stop.hotel.url || "") ? stop.hotel.url : "";
+      // Only http(s) links, so a typo in trip.js can't produce a javascript: URL.
+      const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
+      const hotelName = (h) => {
+        const u = safeUrl(h.url);
+        return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h.name)}&nbsp;<span aria-hidden="true">↗</span></a>` : esc(h.name);
+      };
       const hotel = stop?.hotel?.name
-        ? `<h3>${hotelUrl ? `<a href="${esc(hotelUrl)}" target="_blank" rel="noopener">${esc(stop.hotel.name)} <span aria-hidden="true">↗</span></a>` : esc(stop.hotel.name)}</h3>${stop.hotel.about ? `<p>${esc(stop.hotel.about)}</p>` : ""}`
+        ? `<h3>${hotelName(stop.hotel)}</h3>${stop.hotel.about ? `<p>${esc(stop.hotel.about)}</p>` : ""}`
+        : "";
+      // Shortlist shown when no hotel is chosen yet (or as alternatives).
+      const options = (stop?.options || []).filter((o) => o && o.name);
+      const optionList = options.length
+        ? `<div class="options"><span class="kicker">${stop.hotel ? "Alternatives" : "Shortlist · not booked"}</span><ul>${options
+            .map((o) => `<li><b>${hotelName(o)}</b>${o.about ? ` <span>${esc(o.about)}</span>` : ""}</li>`)
+            .join("")}</ul></div>`
         : "";
       const stay = firstOfStop.has(i) && stop
-        ? `<div class="stay"><span class="kicker">Where to stay · ${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span>${hotel}<p>${esc(stop.blurb)}</p></div>`
+        ? `<div class="stay"><span class="kicker">Where to stay · ${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span>${hotel}<p>${esc(stop.blurb)}</p>${optionList}</div>`
         : "";
       return `
         <article class="card" id="day-${i + 1}" aria-roledescription="slide" aria-label="Day ${i + 1} of ${days.length}: ${esc(d.title)}">
