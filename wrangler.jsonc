@@ -5,6 +5,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "trip-2027",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "trip.noppanit.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
