@@ -2,6 +2,7 @@
 // Each day: base (stop name), title, slots (morning/afternoon/evening activities), eat, tip, photo (key into PHOTOS, optional).
 // A trip may have prep: { decisions[], book[{ what, when }], checklist[], weather } — shown as a final "Plan & book" card.
 // A day may have move: { from, to, how } for a travel day.
+// Each stop may have lat/lon (drawn on the route map in the grid view).
 // Each stop may have hotel: { name, url, about } (chosen) and options: [{ name, url, about }] (shortlist).
 // Kept month-level on purpose: the repo is public.
 
@@ -41,7 +42,7 @@ window.TRIPS = {
     },
     stops: [
       {
-        name: "Venice", nights: 3,
+        name: "Venice", nights: 3, lat: 45.434, lon: 12.338,
         blurb: "Dorsoduro, on the Zattere waterfront — quiet, local, away from the San Marco crush.",
         hotel: {
           name: "Il Palazzo Experimental",
@@ -50,7 +51,7 @@ window.TRIPS = {
         }
       },
       {
-        name: "Florence", nights: 4,
+        name: "Florence", nights: 4, lat: 43.769, lon: 11.256,
         blurb: "Oltrarno for artisans and evenings; centre for museum mornings.",
         options: [
           { name: "Brunelleschi Hotel", url: "https://guide.michelin.com/en/hotels-stays/florence/hotel-brunelleschi-5427", about: "Built into a Byzantine tower steps from the Duomo, with a Michelin-starred restaurant." },
@@ -59,7 +60,7 @@ window.TRIPS = {
         ]
       },
       {
-        name: "Reschio", nights: 4,
+        name: "Reschio", nights: 4, lat: 43.247, lon: 12.144,
         blurb: "A 3,700-acre estate on the Tuscany–Umbria border, near Cortona and Lake Trasimeno.",
         hotel: { name: "Castello di Reschio", url: "https://www.reschio.com", about: "A restored castle with 36 rooms, horses, an olive and wine farm, and a spa. Still to confirm." }
       }
@@ -213,7 +214,7 @@ window.TRIPS = {
     },
     stops: [
       {
-        name: "Cairo", nights: 4,
+        name: "Cairo", nights: 4, lat: 30.044, lon: 31.236,
         blurb: "The Grand Egyptian Museum, Giza, and the old city. Stay on the Nile for the city, or at Giza for the pyramids.",
         options: [
           { name: "Four Seasons Cairo at Nile Plaza", url: "https://www.fourseasons.com/caironp/", about: "On the Corniche in Garden City, minutes from the old Egyptian Museum, with Nile views." },
@@ -221,17 +222,17 @@ window.TRIPS = {
         ]
       },
       {
-        name: "Luxor", nights: 2,
+        name: "Luxor", nights: 2, lat: 25.687, lon: 32.639,
         blurb: "The quiet West Bank, among fields, about 4 km from the Valley of the Kings.",
         hotel: { name: "Al Moudira", url: "https://www.moudira.com", about: "A palace-style Relais & Châteaux hotel in spring-fed gardens, with a pool and spa." }
       },
       {
-        name: "The Nile", nights: 4,
+        name: "The Nile", nights: 4, lat: 24.978, lon: 32.873,
         blurb: "Four nights under sail from Luxor to Aswan on a small traditional boat. Meals and guided visits aboard.",
         hotel: { name: "Al Mourad dahabiya", url: "https://www.al-mourad.com", about: "No November 2027 sailing listed yet; an enquiry is needed for the chosen dates." }
       },
       {
-        name: "Aswan", nights: 2,
+        name: "Aswan", nights: 2, lat: 24.089, lon: 32.899,
         blurb: "Feluccas, Nubian villages, and the road to Abu Simbel.",
         options: [
           { name: "Old Cataract", url: "https://www.mandarinoriental.com/en/aswan/old-cataract", about: "The 1899 palace on the Nile, now run by Mandarin Oriental, with a renovation underway." },
