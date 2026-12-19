@@ -182,6 +182,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .stay { margin-top: 28px; padding: 18px; border-left: 3px solid var(--accent); background: rgba(255,255,255,.35); }
 .stay .kicker { color: var(--accent); font-size: 11px; }
 .stay p { margin: 6px 0 0; }
+.hotel { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.hotel .kicker { color: var(--muted); }
+.hotel h3 { margin: 6px 0 0; font: 500 22px/1.2 var(--serif); }
+.hotel h3 a { text-decoration: none; border-bottom: 1px solid var(--accent); }
+.hotel h3 a:hover { color: var(--accent); }
+.hotel p { color: var(--muted); font-size: 15px; }
 
 /* ---------- Overview grid ---------- */
 .overview {

@@ -1,5 +1,6 @@
 // Trip data. Edit this file to change the itinerary — no other code changes needed.
 // Each day: base (stop name), title, slots (morning/afternoon/evening activities), eat, tip, photo (key into PHOTOS, optional).
+// Each stop may have hotel: { name, url, about }.
 // Kept month-level on purpose: the repo is public.
 
 window.TRIPS = {
@@ -11,7 +12,15 @@ window.TRIPS = {
     nights: 11,
     theme: "italy",
     stops: [
-      { name: "Venice", nights: 3, blurb: "Stay in Dorsoduro or Cannaregio, away from the San Marco crush." },
+      {
+        name: "Venice", nights: 3,
+        blurb: "Dorsoduro, on the Zattere waterfront — quiet, local, away from the San Marco crush.",
+        hotel: {
+          name: "Il Palazzo Experimental",
+          url: "https://www.experimentalgroup.com/venice/il-palazzo-experimental",
+          about: "Boutique hotel in a Venetian Gothic palazzo on Fondamenta Zattere, looking across the Giudecca Canal. Ristorante Adriatica downstairs, the Experimental Cocktail Club, and a garden. About 15 minutes' walk from Santa Lucia station."
+        }
+      },
       { name: "Florence", nights: 4, blurb: "Oltrarno for artisans and evenings; centre for museum mornings." },
       { name: "Reschio", nights: 4, blurb: "Castello di Reschio, a 3,700-acre estate on the Tuscany–Umbria border." }
     ],

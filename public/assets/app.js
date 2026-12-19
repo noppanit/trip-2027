@@ -29,7 +29,7 @@
     if (!p || !p.src) return { html: art, credit: "" };
     // If the image fails to load, the painted art underneath still shows.
     return {
-      html: `${art}<img class="photo" src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`,
+      html: `${art}<img class="photo" src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var c=this.parentNode.querySelector('.credit');if(c)c.remove();this.remove()">`,
       credit: p.credit ? `<a class="credit" href="${esc(p.page || p.src)}" target="_blank" rel="noopener">${esc(p.credit)}</a>` : ""
     };
   }
@@ -88,8 +88,18 @@
         d.eat ? `<div class="note"><span class="kicker">Eat</span><p>${esc(d.eat)}</p></div>` : "",
         d.tip ? `<div class="note"><span class="kicker">Good to know</span><p>${esc(d.tip)}</p></div>` : ""
       ].join("");
+      const h = stop && stop.hotel;
+      // Only http(s) links, so a typo in trip.js can't produce a javascript: URL.
+      const hotelUrl = h && /^https?:\/\//i.test(h.url || "") ? h.url : "";
+      const hotel = h && h.name
+        ? `<div class="hotel">
+             <span class="kicker">Staying at</span>
+             <h3>${hotelUrl ? `<a href="${esc(hotelUrl)}" target="_blank" rel="noopener">${esc(h.name)} <span aria-hidden="true">↗</span></a>` : esc(h.name)}</h3>
+             ${h.about ? `<p>${esc(h.about)}</p>` : ""}
+           </div>`
+        : "";
       const stay = firstOfStop.has(i) && stop
-        ? `<div class="stay"><span class="kicker">${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span><p>${esc(stop.blurb)}</p></div>`
+        ? `<div class="stay"><span class="kicker">${esc(stop.name)} · ${stop.nights} night${stop.nights === 1 ? "" : "s"}</span><p>${esc(stop.blurb)}</p>${hotel}</div>`
         : "";
       return `
         <article class="card" id="day-${i + 1}" aria-roledescription="slide" aria-label="Day ${i + 1} of ${days.length}: ${esc(d.title)}">
