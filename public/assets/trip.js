@@ -1,6 +1,6 @@
 // Trip data. Edit this file to change the itinerary — no other code changes needed.
 // Each day: base (stop name), title, slots (morning/afternoon/evening activities), eat, tip, photo (key into PHOTOS, optional).
-// Each stop may have hotel: { name, url, about }.
+// Each stop may have hotel: { name, url, about } (chosen) and options: [{ name, url, about }] (shortlist).
 // Kept month-level on purpose: the repo is public.
 
 window.TRIPS = {
@@ -21,8 +21,20 @@ window.TRIPS = {
           about: "A boutique hotel in a Venetian Gothic palazzo overlooking the Giudecca Canal."
         }
       },
-      { name: "Florence", nights: 4, blurb: "Oltrarno for artisans and evenings; centre for museum mornings." },
-      { name: "Reschio", nights: 4, blurb: "Castello di Reschio, a 3,700-acre estate on the Tuscany–Umbria border." }
+      {
+        name: "Florence", nights: 4,
+        blurb: "Oltrarno for artisans and evenings; centre for museum mornings.",
+        options: [
+          { name: "Brunelleschi Hotel", url: "https://guide.michelin.com/en/hotels-stays/florence/hotel-brunelleschi-5427", about: "Built into a Byzantine tower steps from the Duomo, with a Michelin-starred restaurant." },
+          { name: "Hotel Lungarno", url: "https://www.lungarnocollection.com/hotel-lungarno", about: "The Ferragamo family's riverside hotel by the Ponte Vecchio, full of 20th-century art." },
+          { name: "Four Seasons Hotel Firenze", url: "https://www.fourseasons.com/florence/", about: "Two Renaissance palaces around the city's largest private garden, a calm walk from the centre." }
+        ]
+      },
+      {
+        name: "Reschio", nights: 4,
+        blurb: "A 3,700-acre estate on the Tuscany–Umbria border, near Cortona and Lake Trasimeno.",
+        hotel: { name: "Castello di Reschio", url: "https://www.reschio.com", about: "A restored castle with 36 rooms, horses, an olive and wine farm, and a spa. Still to confirm." }
+      }
     ],
     days: [
       {
@@ -145,10 +157,32 @@ window.TRIPS = {
     nights: 12,
     theme: "egypt",
     stops: [
-      { name: "Cairo", nights: 4, blurb: "The Grand Egyptian Museum, Giza, and the old city." },
-      { name: "Luxor", nights: 2, blurb: "Al Moudira, a garden hotel on the West Bank near the Valley of the Kings." },
-      { name: "The Nile", nights: 4, blurb: "Al Mourad, a private-feeling dahabiya sailing Luxor to Aswan." },
-      { name: "Aswan", nights: 2, blurb: "Feluccas, Nubian villages, and the road to Abu Simbel." }
+      {
+        name: "Cairo", nights: 4,
+        blurb: "The Grand Egyptian Museum, Giza, and the old city. Stay on the Nile for the city, or at Giza for the pyramids.",
+        options: [
+          { name: "Four Seasons Cairo at Nile Plaza", url: "https://www.fourseasons.com/caironp/", about: "On the Corniche in Garden City, minutes from the old Egyptian Museum, with Nile views." },
+          { name: "Marriott Mena House", url: "https://www.marriott.com/en-us/hotels/caimn-marriott-mena-house-cairo/overview/", about: "A historic palace hotel at the foot of the Giza pyramids, close to the GEM." }
+        ]
+      },
+      {
+        name: "Luxor", nights: 2,
+        blurb: "The quiet West Bank, among fields, about 4 km from the Valley of the Kings.",
+        hotel: { name: "Al Moudira", url: "https://www.moudira.com", about: "A palace-style Relais & Châteaux hotel in spring-fed gardens, with a pool and spa." }
+      },
+      {
+        name: "The Nile", nights: 4,
+        blurb: "Four nights under sail from Luxor to Aswan on a small traditional boat. Meals and guided visits aboard.",
+        hotel: { name: "Al Mourad dahabiya", url: "https://www.al-mourad.com", about: "No November 2027 sailing listed yet; an enquiry is needed for the chosen dates." }
+      },
+      {
+        name: "Aswan", nights: 2,
+        blurb: "Feluccas, Nubian villages, and the road to Abu Simbel.",
+        options: [
+          { name: "Old Cataract", url: "https://www.mandarinoriental.com/en/aswan/old-cataract", about: "The 1899 palace on the Nile, now run by Mandarin Oriental, with a renovation underway." },
+          { name: "Mövenpick Resort Aswan", url: "https://www.movenpick.com/en/africa/egypt/aswan/resort-aswan", about: "On Elephantine Island mid-river, a short boat ride from town." }
+        ]
+      }
     ],
     days: [
       {

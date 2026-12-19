@@ -27,7 +27,7 @@ wrangler.jsonc        Cloudflare config (static assets only, no Worker script)
 ```js
 TRIPS[id] = {
   id, name, kicker, tagline, nights, theme,       // theme: "italy" | "egypt"
-  stops: [{ name, nights, blurb, hotel? }],       // hotel: { name, url, about }
+  stops: [{ name, nights, blurb, hotel?, options? }], // hotel: { name, url, about }; options: same shape, a shortlist
   days:  [{ base, title, photo, slots, eat, tip }] // base must equal a stop name (or "Home")
 }
 slots: [{ when, what, note }]                     // when: "Morning", "Afternoon", "All day", "Or", ...
